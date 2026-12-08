@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Don&rsquo;t hire anyone until you&rsquo;ve watched this | Den Lennie</title>
+<title>Warning: Don&rsquo;t hire anyone until you&rsquo;ve watched this | Den Lennie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,600&family=Ubuntu:wght@300;400;500&display=swap" rel="stylesheet">
@@ -37,8 +37,9 @@ a { color: inherit; }
 
 /* hero */
 .hero { background: var(--navy); color: var(--paper); text-align: center; padding: 2.2rem 0 2.6rem; }
-.qualifier { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.86rem; font-weight: 400; border: 1px solid rgba(245,244,239,0.35); border-radius: 999px; padding: 0.4rem 0.95rem; margin: 0 0 1.3rem; }
-.qualifier i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); display: block; flex: none; }
+.qualifier { display: inline-flex; align-items: center; gap: 0.65rem; font-family: var(--font-display); font-size: clamp(0.95rem, 2.5vw, 1.3rem); font-weight: 600; line-height: 1.25; text-align: left; border: 1px solid rgba(245,244,239,0.45); border-radius: 999px; padding: 0.55rem 1.25rem; margin: 0 0 1.4rem; }
+.qualifier i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); display: block; flex: none; }
+.pre:empty { display: none; }
 .pre { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(1.2rem, 3.6vw, 1.9rem); line-height: 1.2; margin: 0 0 0.35rem; opacity: 0.86; }
 h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 6.4vw, 3.5rem); line-height: 1.14; letter-spacing: -0.015em; margin: 0 auto 1.1rem; max-width: 17em; }
 .hl { background: var(--hl-bg); color: var(--hl-fg); padding: 0.02em 0.22em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -70,12 +71,6 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem
 .centre { text-align: center; } .centre .lead { margin-left: auto; margin-right: auto; }
 h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--navy); margin: 2.4rem 0 0.9rem; }
 /* the order strip: what the video walks through, in the script's own order */
-.order { padding: 3rem 0 0; }
-.order h2 { margin-bottom: 1.3rem; }
-.order-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
-.order-steps li { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--orange); border-radius: 4px; padding: 1rem 1.15rem 1.1rem; }
-.order-steps b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.35rem; }
-.order-steps span { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.3; color: var(--navy); }
 
 .holds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
 .hold-frame { position: relative; border: 2px dashed rgba(11,33,65,0.32); background: repeating-linear-gradient(135deg, rgba(11,33,65,0.05) 0 12px, rgba(11,33,65,0.02) 12px 24px); border-radius: 4px; display: flex; align-items: flex-end; justify-content: center; }
@@ -142,13 +137,13 @@ footer a { color: var(--paper); }
 .mockbar button { font: inherit; color: #eee; background: #2a2a2a; border: 1px solid #555; border-radius: 3px; padding: 0.25rem 0.6rem; cursor: pointer; }
 .mockbar button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #fff; }
 
-@media (max-width: 559px) { .masthead-note { font-size: 0.56rem; max-width: 10.5rem; letter-spacing: 0.1em; } .masthead-logo { height: 42px; } }
+@media (max-width: 559px) { .qualifier { padding: 0.5rem 1rem; border-radius: 1.5rem; } .masthead-note { font-size: 0.56rem; max-width: 10.5rem; letter-spacing: 0.1em; } .masthead-logo { height: 42px; } }
 @media (min-width: 720px) {
   .hero { padding: 3rem 0 3.4rem; }
+  .hero h1 .nw { white-space: nowrap; } /* keeps a short highlight on one line from tablet up */
   .stats .wrap { grid-template-columns: repeat(4, 1fr); }
   .holds { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
   .tvids { grid-template-columns: repeat(3, 1fr); gap: 1.6rem; max-width: 940px; }
-  .order-steps { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
   .shots { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
   .svids { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
   .quotes { grid-template-columns: repeat(2, 1fr); align-items: start; }
@@ -167,9 +162,9 @@ footer a { color: var(--paper); }
 
 <section class="hero"><div class="wrap">
   <p class="qualifier"><i></i><span>For production company owners doing $15K to $30K a month</span></p>
-  <p class="pre" id="pre">A warning for owners at capacity:</p>
-  <h1 id="h1">Don&rsquo;t hire anyone <span class="hl">until you&rsquo;ve watched this</span></h1>
-  <p class="sub" id="sub">Hiring too soon, or hiring the wrong person, is what ruins it. <b>Watch the short video on what to sort out first.</b></p>
+  <p class="pre" id="pre"></p>
+  <h1 id="h1">Warning: Don&rsquo;t hire anyone <span class="hl nw">until you&rsquo;ve watched this</span></h1>
+  <p class="sub" id="sub">This one thing will change the way you view your production company forever. <b>Watch the short video on what to sort out first.</b></p>
   <div class="video"><wistia-player media-id="9x8kvie27k" aspect="1.7777777777777777" player-color="D9531E"></wistia-player></div>
   <p class="video-note">7 min 29. No email needed. Press play.</p>
   <a class="btn" href="https://denlennie.com/apply">Answer two quick questions</a>
@@ -183,18 +178,6 @@ footer a { color: var(--paper); }
   <div class="stat"><b>Since 2016</b><span>coaching production company owners</span></div>
 </div></section>
 
-<section class="order"><div class="wrap">
-  <div class="centre">
-    <p class="eyebrow">In the video</p>
-    <h2>What to sort out before you hire</h2>
-  </div>
-  <ol class="order-steps">
-    <li><b>First</b><span>AI takes the admin off your plate, before you pay anyone.</span></li>
-    <li><b>Second</b><span>Your quoting gets a system.</span></li>
-    <li><b>Third</b><span>And only then, you hire, for growth.</span></li>
-  </ol>
-</div></section>
-
 <section class="block"><div class="wrap">
   <div class="centre">
     <p class="eyebrow">From inside the room</p>
@@ -203,7 +186,6 @@ footer a { color: var(--paper); }
   </div>
 
   <h3>Hear it from them</h3>
-  <p class="mocknote"><b>Three for now.</b> More member videos go in here as they come in.</p>
   <div class="tvids"><figure class="tvid"><div class="tvid-frame"><wistia-player media-id="1hzdp327np" aspect="0.5625" player-color="D9531E"></wistia-player></div><figcaption><p class="tvid-hook">Moving from white-label work to their own clients</p><p class="tvid-sub">Jess has her messaging sorted and a new website. They&rsquo;re slowly moving off referrals alone, as people start to find them and ask for a quote.</p><p class="tvid-name">Jess Vieira, Zarco Creative, Sydney</p></figcaption></figure><figure class="tvid"><div class="tvid-frame"><wistia-player media-id="tj0qtbgs7f" aspect="0.45" player-color="D9531E"></wistia-player></div><figcaption><p class="tvid-hook">Four years in, and further than he&rsquo;d imagined</p><p class="tvid-sub">The last year took Orville past a big challenge and on to heights he couldn&rsquo;t have pictured, in a room that pushes him to serve his clients better.</p><p class="tvid-name">Orville Tagud, Greater Visuals, Sydney</p></figcaption></figure><figure class="tvid"><div class="tvid-frame"><wistia-player media-id="n3ntahof0u" aspect="0.5625" player-color="D9531E"></wistia-player></div><figcaption><p class="tvid-hook">A room where owners open their books to each other</p><p class="tvid-sub">Dave on being among owners with the same challenges, who test things, share what&rsquo;s working and what isn&rsquo;t, and cheer each other on.</p><p class="tvid-name">Dave Meikle, ECKOmedia, Gold Coast</p></figcaption></figure></div>
 
   <h3>Eight results, on video</h3>
@@ -272,7 +254,7 @@ footer a { color: var(--paper); }
 var H = {
   a: { pre: "Booked solid, and still doing all of it yourself?", h1: 'The one piece of advice that could <span class="hl">ruin your production company</span>', sub: "Watch the short video below. You’ll see what it is, why busy owners take it, <b>and what to do instead.</b>" },
   b: { pre: "At capacity, and everyone’s telling you to hire?", h1: 'Take the back office off your plate, <span class="hl">before you hire anyone</span>', sub: "Watch the short video below. You’ll see the order that works: <b>an AI back office set up on your business first, your quoting second, and only then a hire.</b>" },
-  c: { pre: "A warning for owners at capacity:", h1: 'Don’t hire anyone <span class="hl">until you’ve watched this</span>', sub: "Hiring too soon, or hiring the wrong person, is what ruins it. <b>Watch the short video on what to sort out first.</b>" },
+  c: { pre: "", h1: 'Warning: Don’t hire anyone <span class="hl nw">until you’ve watched this</span>', sub: "This one thing will change the way you view your production company forever. <b>Watch the short video on what to sort out first.</b>" },
   d: { pre: "Booked solid, and about to hire?", h1: 'AI <span class="hl">might save you a hire</span>', sub: "Watch the short video before you pay anyone. <b>You’ll see what an AI setup on your own business takes off your plate, and when a hire does make sense.</b>" },
   e: { pre: "Booked solid, and about to hire?", h1: 'Don’t hire anyone yet. <span class="hl">AI might save you a hire.</span>', sub: "Hiring too soon, or hiring the wrong person, is what ruins it. <b>Watch the short video on what AI takes off your plate first.</b>" },
   f: { pre: "Booked solid, and everyone’s telling you to hire?", h1: '<span class="hl">Put AI on your admin</span> before you hire anyone', sub: "Watch the short video below. You’ll see the order that works: <b>AI set up on your own business first, your quoting second, and only then a hire.</b>" }
