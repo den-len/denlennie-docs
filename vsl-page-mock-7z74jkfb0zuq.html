@@ -236,6 +236,9 @@ footer a { color: var(--paper); }
   <button data-h="a" aria-pressed="false">A open loop</button>
   <button data-h="b" aria-pressed="false">B offer-led</button>
   <button data-h="c" aria-pressed="true">C warning</button>
+  <button data-h="d" aria-pressed="false">D AI saves a hire</button>
+  <button data-h="e" aria-pressed="false">E warning + AI</button>
+  <button data-h="f" aria-pressed="false">F AI on admin</button>
   <span>Highlight</span>
   <button data-c="orange" aria-pressed="true">Orange</button>
   <button data-c="paper" aria-pressed="false">Paper</button>
@@ -244,7 +247,10 @@ footer a { color: var(--paper); }
 var H = {
   a: { pre: "Booked solid, and still doing all of it yourself?", h1: 'The one piece of advice that could <span class="hl">ruin your production company</span>', sub: "Watch the short video below. You’ll see what it is, why busy owners take it, <b>and what to do instead.</b>" },
   b: { pre: "At capacity, and everyone’s telling you to hire?", h1: 'Take the back office off your plate, <span class="hl">before you hire anyone</span>', sub: "Watch the short video below. You’ll see the order that works: <b>an AI back office set up on your business first, your quoting second, and only then a hire.</b>" },
-  c: { pre: "A warning for owners at capacity:", h1: 'Don’t hire anyone <span class="hl">until you’ve watched this</span>', sub: "Hiring too soon, or hiring the wrong person, is what ruins it. <b>Watch the short video on what to sort out first.</b>" }
+  c: { pre: "A warning for owners at capacity:", h1: 'Don’t hire anyone <span class="hl">until you’ve watched this</span>', sub: "Hiring too soon, or hiring the wrong person, is what ruins it. <b>Watch the short video on what to sort out first.</b>" },
+  d: { pre: "Booked solid, and about to hire?", h1: 'AI <span class="hl">might save you a hire</span>', sub: "Watch the short video before you pay anyone. <b>You’ll see what an AI setup on your own business takes off your plate, and when a hire does make sense.</b>" },
+  e: { pre: "Booked solid, and about to hire?", h1: 'Don’t hire anyone yet. <span class="hl">AI might save you a hire.</span>', sub: "Hiring too soon, or hiring the wrong person, is what ruins it. <b>Watch the short video on what AI takes off your plate first.</b>" },
+  f: { pre: "Booked solid, and everyone’s telling you to hire?", h1: '<span class="hl">Put AI on your admin</span> before you hire anyone', sub: "Watch the short video below. You’ll see the order that works: <b>AI set up on your own business first, your quoting second, and only then a hire.</b>" }
 };
 function press(sel, el) { document.querySelectorAll(sel).forEach(function (b) { b.setAttribute("aria-pressed", b === el ? "true" : "false"); }); }
 document.querySelectorAll("[data-h]").forEach(function (b) { b.addEventListener("click", function () { var v = H[b.dataset.h]; document.getElementById("pre").textContent = v.pre; document.getElementById("h1").innerHTML = v.h1; document.getElementById("sub").innerHTML = v.sub; press("[data-h]", b); }); });
