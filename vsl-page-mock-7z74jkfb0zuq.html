@@ -41,7 +41,7 @@ a { color: inherit; }
 .qualifier i { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); display: block; flex: none; }
 .pre:empty { display: none; }
 .pre { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(1.2rem, 3.6vw, 1.9rem); line-height: 1.2; margin: 0 0 0.35rem; opacity: 0.86; }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 6.4vw, 3.5rem); line-height: 1.14; letter-spacing: -0.015em; margin: 0 auto 1.1rem; max-width: 17em; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 6.6vw, 4.1rem); line-height: 1.14; letter-spacing: -0.015em; margin: 0 auto 1.1rem; max-width: 17em; }
 .hl { background: var(--hl-bg); color: var(--hl-fg); padding: 0.02em 0.22em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .sub { font-size: clamp(1.02rem, 2.6vw, 1.22rem); max-width: 40em; margin: 0 auto 1.7rem; opacity: 0.92; }
 .sub b { font-weight: 500; opacity: 1; }
@@ -139,6 +139,7 @@ footer a { color: var(--paper); }
 @media (max-width: 559px) { .qualifier { padding: 0.5rem 1rem; border-radius: 1.5rem; } .masthead-note { font-size: 0.56rem; max-width: 10.5rem; letter-spacing: 0.1em; } .masthead-logo { height: 42px; } }
 @media (min-width: 720px) {
   .hero { padding: 3rem 0 3.4rem; }
+  .hero h1 .hl { padding: 0.02em 0.4em; } /* wider highlight from tablet up; a phone keeps the tighter one so it stays inside the margins */
   .hero h1 .nw { white-space: nowrap; } /* keeps a short highlight on one line from tablet up */
   .stats .wrap { grid-template-columns: repeat(4, 1fr); }
   .holds { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
