@@ -107,6 +107,27 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; col
 .quote blockquote { margin: 0 0 0.8rem; font-size: 1rem; }
 .quote figcaption { font-size: 0.88rem; } .quote b { font-weight: 500; color: var(--navy); }
 
+/* the fit check as a pop-up over the page (wording from denlennie.com/apply). On this mock nothing is sent or saved. */
+html:has(dialog.fit[open]) { overflow: hidden; }
+dialog.fit { border: 0; padding: 0; border-radius: 8px; width: min(540px, calc(100vw - 1.5rem)); max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,0.45); overflow: auto; }
+dialog.fit::backdrop { background: rgba(11,33,65,0.78); }
+.fit-top { position: relative; background: var(--navy); border-top: 4px solid var(--orange); padding: 1rem 3.4rem 1rem 1.4rem; }
+.fit-top h2 { color: var(--paper); font-size: 1.22rem; line-height: 1.25; margin: 0; }
+.fit-x { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); width: 2.6rem; height: 2.6rem; border: 0; background: none; color: var(--paper); font-size: 1.7rem; line-height: 1; cursor: pointer; border-radius: 4px; }
+.fit-body { padding: 1.3rem 1.4rem 1.4rem; }
+.fit-stepno { font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin: 0 0 0.5rem; }
+.fit-q { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; line-height: 1.3; color: var(--navy); margin: 0 0 0.8rem; }
+.fit-why { font-size: 0.93rem; margin: 0 0 1rem; }
+.fit textarea, .fit select, .fit input[type="text"], .fit input[type="email"] { display: block; width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink); background: var(--white); border: 1px solid rgba(11,33,65,0.32); border-radius: 4px; padding: 0.7rem 0.8rem; }
+.fit textarea { resize: vertical; min-height: 5.2rem; }
+.fit-row { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+.fit-row label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--navy); margin: 0 0 0.3rem; }
+.fit .btn { display: block; width: 100%; border: 0; cursor: pointer; margin-top: 1.1rem; text-align: center; }
+.fit-back { display: block; margin: 0.8rem auto 0; background: none; border: 0; padding: 0.2rem 0.4rem; font-family: inherit; font-size: 0.9rem; color: var(--navy); text-decoration: underline; cursor: pointer; }
+.fit-err { color: #A3260B; font-size: 0.9rem; margin: 0.8rem 0 0; }
+.fit-fine { font-size: 0.82rem; opacity: 0.75; text-align: center; margin: 1rem 0 0; }
+.fit .mocknote { margin: 0; }
+
 /* next step band */
 .band { background: var(--navy); color: var(--paper); padding: 3.2rem 0; }
 .band h2 { color: var(--paper); }
@@ -139,6 +160,7 @@ footer a { color: var(--paper); }
 @media (max-width: 559px) { .qualifier { padding: 0.5rem 1rem; border-radius: 1.5rem; } .masthead-note { font-size: 0.56rem; max-width: 10.5rem; letter-spacing: 0.1em; } .masthead-logo { height: 42px; } }
 @media (min-width: 720px) {
   .hero { padding: 3rem 0 3.4rem; }
+  .fit-row { grid-template-columns: 1fr 1fr; }
   .hero h1 .hl { padding: 0.02em 0.4em; } /* wider highlight from tablet up; a phone keeps the tighter one so it stays inside the margins */
   .hero h1 .nw { white-space: nowrap; } /* keeps a short highlight on one line from tablet up */
   .stats .wrap { grid-template-columns: repeat(4, 1fr); }
@@ -237,6 +259,52 @@ footer a { color: var(--paper); }
   <p>&copy; 2026 F-Stop Academy Australia Pty Ltd. <a href="https://denlennie.com">denlennie.com</a></p>
 </div></footer>
 
+<!-- The fit check, as a pop-up. Both "Answer two quick questions" buttons open it; without JavaScript they stay plain links to denlennie.com/apply. Questions and wording are the live /apply page's. MOCK: nothing is sent or saved. -->
+<dialog class="fit" id="fit" aria-labelledby="fit-title">
+  <div class="fit-top"><h2 id="fit-title">Two quick questions</h2><button type="button" class="fit-x" id="fit-x" aria-label="Close">&times;</button></div>
+  <div class="fit-body">
+    <form id="fit-form" novalidate>
+      <div class="fit-step">
+        <p class="fit-stepno">1 of 3</p>
+        <label class="fit-q" for="fit-hours">If you got 3 to 5 hours back every week, what would you do with them?</label>
+        <textarea id="fit-hours" name="hours" rows="2" maxlength="500" placeholder="A sentence is plenty" required></textarea>
+        <button type="button" class="btn fit-next">Next</button>
+      </div>
+      <div class="fit-step" hidden>
+        <p class="fit-stepno">2 of 3</p>
+        <label class="fit-q" for="fit-r">Company revenue, last 12 months</label>
+        <select id="fit-r" name="r" required>
+          <option value="">Choose</option>
+          <option value="under-150k">Under $150K</option>
+          <option value="150-300k">$150K to $300K</option>
+          <option value="300-500k">$300K to $500K</option>
+          <option value="500k-1m">$500K to $1M</option>
+          <option value="over-1m">Over $1M</option>
+        </select>
+        <button type="button" class="btn fit-next">Next</button>
+        <button type="button" class="fit-back">Back</button>
+      </div>
+      <div class="fit-step" hidden>
+        <p class="fit-stepno">3 of 3</p>
+        <p class="fit-q">Your answer&rsquo;s on the next screen. Add your name and email to see it.</p>
+        <p class="fit-why">If it fits, you&rsquo;ll see what changes and what it costs, and your application comes already filled in. If it doesn&rsquo;t, you&rsquo;ll see where to start instead. Nothing automatic lands in your inbox. If you hear from anyone, it&rsquo;s Den.</p>
+        <div class="fit-row">
+          <div><label for="fit-n">Your name</label><input id="fit-n" name="n" type="text" autocomplete="name" placeholder="First and last" required></div>
+          <div><label for="fit-e">Email</label><input id="fit-e" name="e" type="email" autocomplete="email" placeholder="you@email.com" required></div>
+        </div>
+        <button type="submit" class="btn">Show me my answer</button>
+        <button type="button" class="fit-back">Back</button>
+      </div>
+      <p class="fit-err" id="fit-err" hidden>A required answer is missing. Check the form and try again.</p>
+      <p class="fit-fine">Two quick questions to check it fits, then your name and email.</p>
+    </form>
+    <div id="fit-done" hidden>
+      <p class="mocknote"><b>Mock: nothing was sent or saved.</b> <span id="fit-done-text"></span></p>
+      <button type="button" class="btn" id="fit-done-close">Close</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="mockbar" aria-label="Mock controls">
   <b>Mock</b>
   <span>Headline</span>
@@ -271,6 +339,37 @@ document.querySelectorAll("[data-h]").forEach(function (b) { b.addEventListener(
 })();
 /* one video at a time: starting any video pauses whichever other one is playing, the main video included */
 document.addEventListener("play", function (e) { if (!e.target || e.target.tagName !== "WISTIA-PLAYER") return; document.querySelectorAll("wistia-player").forEach(function (p) { if (p !== e.target && p.state === "playing" && typeof p.pause === "function") p.pause(); }); }, true);
+/* the fit check pop-up. MOCK: it walks the three steps and stops; nothing is sent or saved. On denlennie.com the last step posts to /api/qualify exactly as /apply does (save, then Meta Lead on $150K and over, then the offer page or the not-yet page). */
+(function () {
+  var dlg = document.getElementById("fit");
+  if (!dlg || !dlg.showModal) return; /* an older browser keeps the plain links to denlennie.com/apply */
+  var form = document.getElementById("fit-form"), err = document.getElementById("fit-err"), done = document.getElementById("fit-done");
+  var steps = form.querySelectorAll(".fit-step"), fields = [["hours"], ["r"], ["n", "e"]], cur = 0;
+  function show(i, focus) { for (var j = 0; j < steps.length; j++) steps[j].hidden = j !== i; cur = i; err.hidden = true; if (focus) form.elements[fields[i][0]].focus(); }
+  function missing(i) { for (var k = 0; k < fields[i].length; k++) { var el = form.elements[fields[i][k]]; if (!el.value.trim()) return el; } return null; }
+  function next() { var m = missing(cur); if (m) { err.hidden = false; m.focus(); return; } show(cur + 1, true); }
+  function open(ev) {
+    ev.preventDefault();
+    document.querySelectorAll("wistia-player").forEach(function (p) { if (p.state === "playing" && typeof p.pause === "function") p.pause(); });
+    form.hidden = false; done.hidden = true;
+    dlg.showModal(); show(cur, true);
+  }
+  document.querySelectorAll('a.btn[href="https://denlennie.com/apply"]').forEach(function (a) { a.addEventListener("click", open); });
+  form.querySelectorAll(".fit-next").forEach(function (b) { b.addEventListener("click", next); });
+  form.querySelectorAll(".fit-back").forEach(function (b) { b.addEventListener("click", function () { show(cur - 1, true); }); });
+  document.getElementById("fit-x").addEventListener("click", function () { dlg.close(); });
+  document.getElementById("fit-done-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); }); /* a click on the dimmed page closes it */
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (cur < steps.length - 1) { next(); return; } /* Enter on an earlier step moves on */
+    for (var s = 0; s < steps.length; s++) { var el = missing(s); if (el) { show(s, false); err.hidden = false; el.focus(); return; } }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.elements.e.value.trim())) { err.hidden = false; form.elements.e.focus(); return; }
+    var qualified = form.elements.r.value !== "under-150k";
+    document.getElementById("fit-done-text").textContent = qualified ? "On the live page, this answer ($150K and over) goes on to the offer page, then the application with name, email and revenue already filled in." : "On the live page, this answer (under $150K) goes to the not-yet page.";
+    form.hidden = true; done.hidden = false; document.getElementById("fit-done-close").focus();
+  });
+})();
 document.querySelectorAll("[data-c]").forEach(function (b) { b.addEventListener("click", function () { document.body.dataset.hl = b.dataset.c; press("[data-c]", b); }); });
 </script>
 </body>
