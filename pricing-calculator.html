@@ -5,13 +5,16 @@
 <script>location.replace("https://denlennie.com/field-guides/pricing-calculator" + location.search + location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Pricing Calculator: your day rate and a quote that holds</title>
-<meta name="description" content="Work out your break-even and day rate from real monthly overheads, the days you can actually sell and a margin you decide once, then build a four-section quote with a production company fee and contingency. Free, no login, runs in your browser.">
+<meta name="description" content="Work out your break-even and day rate from real monthly overheads, the days you can actually sell and a margin you decide once, then build a four-section quote with a production company fee and contingency, and see what the price you were going to send would cost you over a year. In AUD, USD, GBP or EUR. Free, no login, runs in your browser.">
 <link rel="canonical" href="https://denlennie.com/field-guides/pricing-calculator">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Ubuntu:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/brand.css">
-<link rel="stylesheet" href="/catalog.css">
+<link rel="stylesheet" href="/field-guides/brand.css">
+<link rel="stylesheet" href="/field-guides/catalog.css?v=20261027">
 <style>
 .calc{background:var(--white,#fff); border:1px solid rgba(11,33,65,.15); border-left:3px solid var(--orange,#D9531E); border-radius:8px; padding:1.1rem 1.25rem; margin:1rem 0 1.5rem;}
 .row{display:grid; grid-template-columns:1fr 9rem; gap:.75rem; align-items:center; padding:.45rem 0; border-bottom:1px solid rgba(11,33,65,.08);}
@@ -39,6 +42,11 @@
 .summary{white-space:pre-wrap; font-family:"Ubuntu",sans-serif; font-weight:400; background:var(--paper,#F5F4EF); border-radius:6px; padding:.9rem 1rem; margin:.75rem 0 0; font-size:.95rem; line-height:1.55;}
 @media (max-width:520px){.row{grid-template-columns:1fr 7rem;}}
 @media print{.actions,.site-header,.footer-cta,.download{display:none;} .calc{break-inside:avoid;} input{border:0; padding:0;}}
+.cur{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.25rem 0 1rem;}
+.cur label{font-weight:400;}
+.cur select{font-family:"Ubuntu",sans-serif; font-size:1rem; padding:.4rem .6rem; border:1px solid rgba(11,33,65,.35); border-radius:6px; background:#fff; min-height:44px;}
+.cur select:focus{outline:2px solid var(--orange,#D9531E); border-color:transparent;}
+.verdict{margin:.75rem 0 0; font-weight:400;}
 </style>
 <script type="application/ld+json">
 {
@@ -54,12 +62,12 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Work out your break-even and day rate from real monthly overheads, the days you can actually sell and a margin you decide once, then build a four-section quote with a production company fee and contingency.",
-  "url": "https://docs.denlennie.com/pricing-calculator",
+  "description": "Work out your break-even and day rate from real monthly overheads, the days you can actually sell and a margin you decide once, then build a four-section quote with a production company fee and contingency, and see what the price you were going to send would cost you over a year. In AUD, USD, GBP or EUR.",
+  "url": "https://denlennie.com/field-guides/pricing-calculator",
   "author": {
     "@type": "Person",
     "name": "Den Lennie",
-    "@id": "https://denlennie.com/#den-lennie"
+    "@id": "https://denlennie.com/about#den"
   },
   "publisher": {
     "@type": "Organization",
@@ -69,7 +77,7 @@
   },
   "isPartOf": {
     "@type": "CollectionPage",
-    "@id": "https://docs.denlennie.com/field-guides",
+    "@id": "https://denlennie.com/field-guides",
     "name": "Den Lennie Field Guides"
   }
 }
@@ -80,54 +88,73 @@
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://denlennie.com/#den-lennie",
+      "@id": "https://denlennie.com/about#den",
       "name": "Den Lennie",
-      "url": "https://denlennie.com",
-      "jobTitle": "Business coach for video production company owners",
-      "description": "Author and business coach who helps video production company owners escape the operator ceiling and build businesses that scale without them in every seat. Three decades in production, five books, eight years coaching through VBA.",
-      "sameAs": [
-        "https://www.linkedin.com/in/denlennie/",
-        "https://www.youtube.com/@denlennie",
-        "https://www.instagram.com/denlennie/",
-        "https://substack.com/@denlennie"
+      "url": "https://denlennie.com/about",
+      "image": "https://denlennie.com/site-assets/den-hero.jpg",
+      "jobTitle": "Author and business coach for video production company owners",
+      "description": "Den Lennie is an author and business coach for video production company owners and the founder of the Video Business Accelerator (VBA). He co-founded F-Stop Academy in 2009 to train video producers and has coached production company owners on the business since 2016. Thirty-plus years in video, from broadcast news to running his own production company. He has coached 178+ video businesses whose owners have added more than $52M in revenue, and several former clients now coach video business owners themselves.",
+      "knowsAbout": [
+        "Video production business coaching",
+        "Pricing and quoting video production",
+        "Sales for video production companies",
+        "Hiring and systems for production companies",
+        "The S.C.A.L.E. Method"
       ],
+      "award": "Royal Television Society award, Soho nail bombing coverage",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Certified Systemologist"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Sunshine Coast, Queensland, Australia"
+      },
       "worksFor": {
         "@id": "https://denlennie.com/#vba"
       },
-      "knowsAbout": [
-        "video production business",
-        "pricing video production work",
-        "scaling a video production company",
-        "business coaching for filmmakers",
-        "The S.C.A.L.E. Method"
+      "sameAs": [
+        "https://www.linkedin.com/in/denlennie/",
+        "https://www.instagram.com/den_lennie",
+        "https://www.youtube.com/@den_Lennie",
+        "https://substack.com/@denlennie",
+        "https://www.amazon.com.au/stores/Den-Lennie/author/B07D3NVK9P",
+        "https://podcasts.apple.com/us/podcast/id1435564760"
       ]
     },
     {
       "@type": "Organization",
       "@id": "https://denlennie.com/#vba",
-      "name": "VBA (Video Business Accelerator)",
-      "alternateName": "VBA",
-      "url": "https://denlennie.com",
+      "name": "Video Business Accelerator",
+      "alternateName": [
+        "VBA",
+        "F-Stop Academy",
+        "Filmmaker's Business Academy"
+      ],
+      "legalName": "F-Stop Academy Australia Pty Ltd",
+      "url": "https://denlennie.com/",
       "founder": {
-        "@id": "https://denlennie.com/#den-lennie"
+        "@id": "https://denlennie.com/about#den"
       },
-      "logo": "https://docs.denlennie.com/VBA_wordmark_grey.png",
-      "parentOrganization": {
-        "@type": "Organization",
-        "name": "F-Stop Academy Australia Pty Ltd"
-      },
-      "description": "Coaching, community and a proprietary AI toolset for video production company owners. One programme, the VBA Elite Boardroom."
+      "logo": "https://denlennie.com/site-assets/den-lennie-logo-grey.png",
+      "foundingDate": "2009",
+      "areaServed": [
+        "Australia",
+        "United Kingdom",
+        "United States",
+        "Canada"
+      ]
     },
     {
       "@type": "WebSite",
-      "@id": "https://docs.denlennie.com/#website",
+      "@id": "https://denlennie.com/field-guides#website",
       "name": "Den Lennie Field Guides",
-      "url": "https://docs.denlennie.com/",
+      "url": "https://denlennie.com/field-guides",
       "publisher": {
         "@id": "https://denlennie.com/#vba"
       },
       "author": {
-        "@id": "https://denlennie.com/#den-lennie"
+        "@id": "https://denlennie.com/about#den"
       },
       "inLanguage": "en-GB"
     }
@@ -136,14 +163,76 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KWF4X7RYBP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KWF4X7RYBP');</script>
+<style>
+/* Website menu bar on the Field Guides (denlennie.com/field-guides). Screen only; print keeps the masthead. */
+.site-nav{background:#0B2141;width:100vw;margin:0 0 2rem calc(50% - 50vw);box-sizing:border-box;}
+html{overflow-x:hidden;}
+.site-nav-in{max-width:80rem;margin:0 auto;padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.site-nav-logo img{height:44px;width:auto;display:block;align-self:flex-start;}
+.site-nav-links{display:flex;gap:2rem;font-family:"Poppins",sans-serif;font-weight:600;font-size:.875rem;}
+.site-nav a,.site-nav-links a,.site-nav-mobile a{color:#F5F4EF;text-decoration:none;border:0 !important;}
+.site-nav-links a:hover{opacity:.7;}
+.site-nav-mobile{display:none;position:relative;font-family:"Poppins",sans-serif;}
+.site-nav-mobile summary{list-style:none;cursor:pointer;color:#F5F4EF;font-weight:600;font-size:.9rem;border:1px solid rgba(245,244,239,.4);border-radius:6px;padding:.35rem .8rem;}
+.site-nav-mobile summary::-webkit-details-marker{display:none;}
+.site-nav-mobile div{position:absolute;right:0;top:2.6rem;background:#0B2141;border-radius:8px;padding:.6rem 1rem;display:flex;flex-direction:column;gap:.7rem;min-width:12rem;z-index:10;box-shadow:0 6px 18px rgba(0,0,0,.25);}
+@media (max-width:860px){.site-nav-links{display:none;}.site-nav-mobile{display:block;}.site-nav-logo img{height:38px;}}
+body > .site-header{display:none;}
+@media print{.site-nav{display:none !important;} body > .site-header{display:flex !important;}}
+.site-nav{margin-top:-2rem;}</style>
+<script type="application/ld+json" data-breadcrumb>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://denlennie.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Field Guides",
+      "item": "https://denlennie.com/field-guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pricing Calculator: your day rate and a quote that holds",
+      "item": "https://denlennie.com/field-guides/pricing-calculator"
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<nav class="site-nav" aria-label="Main">
+<div class="site-nav-in">
+<a class="site-nav-logo" href="https://denlennie.com/"><img src="/site-assets/den-lennie-logo-grey.png" alt="Den Lennie" width="190" height="48"></a>
+<div class="site-nav-links">
+<a href="https://denlennie.com/about">About</a><a href="https://denlennie.com/results">Results</a><a href="https://denlennie.com/book">The Book</a><a href="/field-guides" aria-current="page">Field Guides</a><a href="https://denlennie.com/elite-boardroom">Work with Den</a><a href="https://denlennie.com/podcast">Podcast</a>
+</div>
+<details class="site-nav-mobile"><summary aria-label="Open menu">Menu</summary>
+<div><a href="https://denlennie.com/about">About</a><a href="https://denlennie.com/results">Results</a><a href="https://denlennie.com/book">The Book</a><a href="/field-guides">Field Guides</a><a href="https://denlennie.com/elite-boardroom">Work with Den</a><a href="https://denlennie.com/podcast">Podcast</a></div>
+</details>
+</div>
+</nav>
+
 <header class="site-header"><a class="brand" href="https://denlennie.com">Den Lennie</a><a class="brand-cat" href="/field-guides">Field Guides</a></header>
 <p class="crumb"><a href="/field-guides">Field Guides</a> / Pricing / Calculator</p>
 
 <h1>Pricing Calculator: your day rate and a quote that holds</h1>
 
-<p class="lede">Two calculations, the same ones every time. First your break-even and day rate, from real overheads and the days you can actually sell. Then a quote built in four sections, with contingency and then the fee on the page. Nothing leaves your browser. The method behind it is in <a href="/pricing-system">How to price a video project so every quote isn't a guess</a>.</p>
+<p class="lede">Three steps, the same every time. First your break-even and day rate, from real overheads and the days you can actually sell. Then a quote built in four sections, with contingency and then the fee on the page. Then the price you were going to send, set against it, and what the difference adds up to over a year. Nothing leaves your browser. The method behind it is in <a href="/field-guides/pricing-system">How to price a video project so every quote isn't a guess</a>.</p>
+
+<div class="cur"><label for="currency">Your currency</label><select id="currency">
+  <option value="AUD">AUD ($)</option>
+  <option value="USD">USD ($)</option>
+  <option value="GBP">GBP (&pound;)</option>
+  <option value="EUR">EUR (&euro;)</option>
+</select></div>
 
 <h2>Step one: your break-even and day rate</h2>
 <p>Enter your monthly numbers. The break-even is what a day has to earn before you make anything. The day rate is break-even plus the margin you've decided on.</p>
@@ -179,6 +268,19 @@
   </div>
 </div>
 
+<h2>Step three: what you were going to quote</h2>
+<p>Put in the number you'd have sent before you built the quote above. The difference is what a guessed price costs, on this job and across a year of jobs like it.</p>
+<div class="calc" id="gap">
+  <div class="row"><label for="intended">The price you were going to send<small>The number you had in your head, or the last quote you sent for a job like this.</small></label><div class="pfx"><span>$</span><input id="intended" type="number" inputmode="decimal" min="0" step="50" value="9000"></div></div>
+  <div class="row"><label for="jobs">Jobs like this a year<small>How many times a year you quote work of this size.</small></label><input id="jobs" type="number" inputmode="numeric" min="0" step="1" value="12"></div>
+  <div class="results">
+    <div class="out"><span>Your quote total<span class="note"> (from step two)</span></span><span class="v" id="g_total">$11,880</span></div>
+    <div class="out"><span>The difference on this job</span><span class="v" id="g_job">$2,880</span></div>
+    <div class="out big"><span>Left on the table across a year</span><span class="v" id="g_year">$34,560</span></div>
+    <p class="verdict" id="g_verdict"></p>
+  </div>
+</div>
+
 <h2>The number you can explain</h2>
 <p>This is the quote in words, built from your figures. Copy it into the quote, or keep it beside you on the call.</p>
 <div class="calc">
@@ -194,23 +296,27 @@
   <li><strong>The margin is decided, not discovered.</strong> Set it once here, then stop renegotiating it with yourself on every quote.</li>
 </ul>
 
-<div class="card"><p>The full method, with the worksheet, the quote skeleton, the ballpark script and what to say when a client pushes back: <a href="/pricing-system">How to price a video project so every quote isn't a guess</a>. For ranking the clients you already have by profit per day, use the <a href="/client-profitability-calculator">Client Profitability Calculator</a>.</p></div>
+<div class="card"><p>The full method, with the worksheet, the quote skeleton, the ballpark script and what to say when a client pushes back: <a href="/field-guides/pricing-system">How to price a video project so every quote isn't a guess</a>. For ranking the clients you already have by profit per day, use the <a href="/field-guides/client-profitability-calculator">Client Profitability Calculator</a>.</p></div>
 
 <footer class="site-footer">
-<img class="vba-mark" src="/VBA_wordmark_grey.png" alt="Video Business Accelerator">
-<p class="footer-bio">Den Lennie is an author and business coach for video production company owners. He helps them escape the operator ceiling and build a business that scales without them.</p>
-<p class="footer-invite">The field guides show you how the system works. The Boardroom is where I look at your business with you, give you perspective and judgement on what to do next, and hold you to it every week.</p>
-<p class="footer-cta"><a class="btn" href="https://denlennie.com">Work with Den</a><a class="btn-ghost" href="https://denlennie.com/elite-boardroom">Join the Elite Boardroom</a></p>
-<p class="footer-meta">Built 7 October 2026. Figures stay in your browser and are never sent anywhere.</p>
+<img class="vba-mark" src="/field-guides/VBA_wordmark_grey.png" alt="Video Business Accelerator">
+<p class="footer-bio">Den Lennie is an author and business coach for video production company owners. He helps them escape the operator ceiling and build a business that scales without them in every seat.</p>
+<p class="footer-invite"><span class="invite-head">Get things off your plate.</span>Shooting, quoting, sales, the books: if every job still runs through you, there&rsquo;s no time left to grow the business. Bring the one you can&rsquo;t let go of to the Elite Boardroom and leave with one move. Between calls, you get an answer.</p>
+<p class="footer-cta"><a class="btn" href="https://denlennie.com/apply/">Apply to the Boardroom</a></p>
+<p class="footer-meta">Built 7 October 2026, updated 11 December 2026. Figures stay in your browser and are never sent anywhere.</p>
 <p class="footer-copy">&copy; 2026 Den Lennie. Free to read and use in your own business. Not for republishing or resale.</p>
 </footer>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
-  var ids=['salary','overheads','days','margin','pre','prod','post','fee','cont'];
-  var EX={salary:8000,overheads:10000,days:12,margin:40,pre:1500,prod:5000,post:2500,fee:20,cont:10};
+  var ids=['salary','overheads','days','margin','pre','prod','post','fee','cont','intended','jobs'];
+  var EX={salary:8000,overheads:10000,days:12,margin:40,pre:1500,prod:5000,post:2500,fee:20,cont:10,intended:9000,jobs:12};
   function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
-  function money(n){return '$'+Math.round(n).toLocaleString('en-AU');}
+  var SYM={AUD:'$',USD:'$',GBP:'\u00a3',EUR:'\u20ac'}, cur='AUD';
+  try{var saved=localStorage.getItem('vba-pricing-currency'); if(saved&&SYM[saved]) cur=saved;}catch(e){}
+  $('currency').value=cur;
+  function money(n){var r=Math.round(n); return (r<0?'-':'')+SYM[cur]+Math.abs(r).toLocaleString('en-AU');}
+  function setSymbols(){Array.prototype.forEach.call(document.querySelectorAll('.pfx span'),function(s){s.textContent=SYM[cur];});}
   function calc(){
     var total=num('salary')+num('overheads'), days=Math.max(1,num('days')), margin=num('margin');
     var floor=total/days, rate=floor*(1+margin/100);
@@ -229,8 +335,18 @@
       'Production cost: '+money(pc)+'\n'+
       'Production company fee ('+num('fee')+'% of the production cost): '+money(fee)+'\n'+
       'Total: '+money(qt);
+    var intended=num('intended'), jobs=Math.max(0,Math.round(num('jobs'))), gj=qt-intended, gy=gj*jobs;
+    $('g_total').textContent=money(qt); $('g_job').textContent=intended>0?money(gj):'\u2013'; $('g_year').textContent=(intended>0&&jobs>0)?money(gy):'\u2013';
+    var v=$('g_verdict');
+    if(intended<=0){v.textContent='Put in the price you were going to send to see the difference.';}
+    else if(gj>0){v.textContent='Quote '+money(qt)+'. You were going to send '+money(intended)+'. '+(jobs>0?'Across '+jobs+' jobs like this a year, that\u2019s '+money(gy)+' left on the table.':'That\u2019s '+money(gj)+' left on the table on this job.');}
+    else if(gj===0){v.textContent='Your number matches the built quote. Now you can explain every line of it.';}
+    else {v.textContent='You were going to send more than the built quote. Check the days in each section before you take anything off.';}
+    if(intended>0){$('summary').textContent+='\n\nWhat I was going to quote: '+money(intended)+'\nDifference on this job: '+money(gj)+(jobs>0?'\nAcross '+jobs+' jobs a year: '+money(gy):'');}
   }
   ids.forEach(function(id){$(id).addEventListener('input',calc);});
+  $('currency').addEventListener('change',function(){cur=this.value; try{localStorage.setItem('vba-pricing-currency',cur);}catch(e){} setSymbols(); calc();});
+  setSymbols();
   $('resetbtn').addEventListener('click',function(){ids.forEach(function(id){$(id).value=EX[id];});calc();});
   var btn=$('copybtn');
   btn.addEventListener('click',function(){
